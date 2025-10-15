@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS `worlds` (
     CONSTRAINT `worlds_unique` UNIQUE (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+<<<<<<< HEAD
 INSERT INTO `worlds` (`name`, `type`, `motd`, `location`, `ip`, `port`, `port_status`, `creation`)
 VALUES ('Crystal', 'pvp', 'Welcome to the Crystal Server!', 'South America', '127.0.0.1', 7172, 7173, UNIX_TIMESTAMP());
 
@@ -28,6 +29,9 @@ CREATE TABLE IF NOT EXISTS `server_config` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 INSERT INTO `server_config` (`config`, `value`, `world_id`) VALUES ('db_version', '58', 1), ('motd_hash', '', 1), ('motd_num', '0', 1), ('players_record', '0', 1);
+=======
+INSERT INTO `server_config` (`config`, `value`) VALUES ('db_version', '58'), ('motd_hash', ''), ('motd_num', '0'), ('players_record', '0');
+>>>>>>> d79205ba (feat: Game Protocol 15.11)
 
 -- Table structure `accounts`
 CREATE TABLE IF NOT EXISTS `accounts` (
@@ -170,10 +174,12 @@ CREATE TABLE IF NOT EXISTS `players` (
     `forge_dust_level` bigint(21) NOT NULL DEFAULT '100',
     `randomize_mount` tinyint(1) NOT NULL DEFAULT '0',
     `boss_points` int NOT NULL DEFAULT '0',
+    `loyalty_points` int(10) UNSIGNED NOT NULL DEFAULT '0',
     `animus_mastery` mediumblob DEFAULT NULL,
     `world_id` int(3) UNSIGNED NOT NULL,
     `virtue` int(10) UNSIGNED NOT NULL DEFAULT '0',
     `harmony` int(10) UNSIGNED NOT NULL DEFAULT '0',
+    `weapon_proficiencies` mediumblob DEFAULT NULL,
     INDEX `account_id` (`account_id`),
     INDEX `vocation` (`vocation`),
     CONSTRAINT `players_pk` PRIMARY KEY (`id`),
