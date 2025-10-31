@@ -85146,7 +85146,6 @@ Granted by TibiaGoals.com" />
 			<attribute key="vocation" value="Monk;true, Exalted Monk" />
 		</attribute>
 	</item>
-</items>
 	<item id="51419" article="a" name="paper plane">
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="50"/>
